@@ -131,7 +131,7 @@ public class Attack : MonoBehaviour
         if (context.canceled && beamScript.notCasted)
         {
             Destroy(summonedBeam);
-            isCasting = false;
+            CastCooldown();
         }
             
     }
@@ -145,13 +145,13 @@ public class Attack : MonoBehaviour
                 beamScript.MaterializeBeam();
                 StartCoroutine(SpecialCooldown());
                 CastCooldown();
-                isCasting = false;
             }
         }
     }
 
     private void CastCooldown()
     {
+        isCasting = false;
         canSpecial = false;
         playerHUD.ResetAndRecharge();
         StartCoroutine(SpecialCooldown());
@@ -160,7 +160,7 @@ public class Attack : MonoBehaviour
     private IEnumerator SpecialCooldown()
     {
         PC.MovementSpeed = cooldownSpeed;
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1.5f);
         PC.MovementSpeed = baseSpeed;
         casted = false;
     }
