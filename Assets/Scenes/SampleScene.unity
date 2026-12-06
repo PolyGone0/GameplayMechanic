@@ -1779,7 +1779,7 @@ GameObject:
   - component: {fileID: 758655370}
   - component: {fileID: 758655374}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Cube (10)
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
