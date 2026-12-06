@@ -1,12 +1,7 @@
-using System.ComponentModel.Design.Serialization;
 using UnityEngine;
-using UnityEditor.Timeline.Actions;
 using UnityEngine.InputSystem;
 using System.Collections;
 using System;
-using UnityEditor;
-using UnityEngine.Jobs;
-using UnityEditor.XR;
 
 public class Attack : MonoBehaviour
 {
