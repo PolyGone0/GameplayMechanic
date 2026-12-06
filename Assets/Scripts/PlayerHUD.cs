@@ -10,7 +10,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private Sprite CastIcon;
 
     [Header("Settings")]
-    [SerializeField] private float chargeDuration = 10f;
+    [SerializeField] private float chargeDuration = 1f;
     [SerializeField] private float maxBarWidth = 100f;
 
     [Header("Extras")]

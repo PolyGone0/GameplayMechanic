@@ -120,7 +120,7 @@ public class Attack : MonoBehaviour
     // ------------------------- SPECIAL ATTACK INPUTS / METHODS ---------------------------------
     public void SummonBeamAction(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && canSpecial)
         {
             Quaternion spawnRotation = Quaternion.identity;
             summonedBeam = Instantiate(BeamAttack, playerPosition, spawnRotation);
@@ -140,7 +140,7 @@ public class Attack : MonoBehaviour
     {
         if (summonedBeam != null)
         {
-            if (context.started && beamScript.notCasted && canSpecial)
+            if (context.started && beamScript.notCasted)
             {
                 beamScript.MaterializeBeam();
                 StartCoroutine(SpecialCooldown());

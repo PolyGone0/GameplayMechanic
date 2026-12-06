@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Attack
   - Target
+  - Wall
   layers:
   - Default
   - TransparentFX

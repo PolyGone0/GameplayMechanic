@@ -9,8 +9,9 @@ public class BeamAttack : MonoBehaviour
     private Vector3 characterDirection;
 
     public float speed = 20.0f;
-    private float lifetime = 1.0f;
+    private float lifetime = 3.0f;
     public bool notCasted;
+    public bool inWall;
 
     [SerializeField] private GameObject Beam;
 
@@ -19,6 +20,7 @@ public class BeamAttack : MonoBehaviour
     {
         Beam.SetActive(false);
         notCasted = true;
+        inWall = false;
 
         character = GameObject.FindWithTag("Player").transform;
     }
@@ -27,6 +29,11 @@ public class BeamAttack : MonoBehaviour
     void Update()
     {
         // Moves Beam in direction player is facing
+        if (inWall && !notCasted)
+            speed = 10f;
+        else
+            speed = 20f;
+
         transform.position += MoveDirection() * speed * Time.deltaTime;
     }
 
@@ -60,13 +67,5 @@ public class BeamAttack : MonoBehaviour
     {
         yield return new WaitForSeconds(duration);
         Destroy(gameObject);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Target"))
-        {
-            Destroy(other.gameObject);
-        }
     }
 }
