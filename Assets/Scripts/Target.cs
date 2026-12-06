@@ -7,6 +7,8 @@ public class Target : MonoBehaviour
     [SerializeField] private Transform leftPoint;
     [SerializeField] private Transform rightPoint;
 
+    [SerializeField] private TargetCounter counter;
+
     private bool movingToRight = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,6 +47,7 @@ public class Target : MonoBehaviour
     {
         if (other.CompareTag("Attack"))
         {
+            counter.decrementTargetCount();
             Destroy(gameObject);
         }
     }
